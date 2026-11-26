@@ -89,7 +89,17 @@ for (const name of shots) {
 // The dossier is written last: the scorer rebuilds it from this /output and compares bytes.
 writeFileSync(join(out, 'dossier.json'), buildDossier(out, { text_max_bytes: TEXT_MAX_BYTES, screenshots: SCREENSHOT_CAPS, dashboard: { max_files: 400, max_bytes: 4_194_304 } }));
 
+// Read the dossier back so a build that silently truncates the dashboard
+// source (text cap) or drops a screenshot shows up in the log, not the grade.
+const dossier = JSON.parse(readFileSync(join(out, 'dossier.json'), 'utf8')) as { text: string; images: unknown[] };
+const dossierTextBytes = Buffer.byteLength(dossier.text, 'utf8');
+if (dossierTextBytes > TEXT_MAX_BYTES) {
+  process.stderr.write(`token radar: dossier text is ${dossierTextBytes} bytes, over the ${TEXT_MAX_BYTES} cap: the dashboard source is cut\n`);
+  process.exit(1);
+}
+
 process.stdout.write(
   `token radar: ${snapshot.protocols.length} protocols, ${snapshot.watchlist.length} on the watchlist, ${board.length} rows scored (${radar.early_size} early, ${radar.live_size} live set aside)\n` +
-    `token radar: wrote ${join(out, 'board.json')}, ${join(out, 'dashboard', 'data.js')}, ${join(out, 'dashboard')} (4 files), ${join(out, 'screenshots')} (${shots.length} images) and ${join(out, 'dossier.json')}\n`,
+    `token radar: wrote ${join(out, 'board.json')}, ${join(out, 'dashboard', 'data.js')}, ${join(out, 'dashboard')} (4 files), ${join(out, 'screenshots')} (${shots.length} images) and ${join(out, 'dossier.json')}\n` +
+    `token radar: dossier text ${dossierTextBytes} bytes (cap ${TEXT_MAX_BYTES}), ${dossier.images.length} screenshots\n`,
 );

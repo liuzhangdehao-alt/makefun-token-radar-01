@@ -29,6 +29,12 @@ mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts --input <snapshot.json|direc
 
 `main.ts` (Node 22, standard library only) reads the sealed snapshot, writes the ranked board to `out/board.json`, the dashboard data to `out/dashboard/data.js`, copies `dashboard/` and `screenshots/` to `out/`, and writes `out/dossier.json`. Open `out/dashboard/index.html` in a browser: the board is sortable and filterable, every row opens a detail view with its value breakdown and farm plan, and the live-token tab shows the market's own values for the protocols that already trade.
 
+## Screenshots
+
+- `screenshots/1-board.png` — the full board, top 5 of 198 ranked protocols.
+- `screenshots/2-detail.png` — the detail view for #1 Steakhouse Financial: value breakdown and farm plan.
+- `screenshots/3-filtered.png` — the board filtered to Risk Curators, watchlist only (12 of 198 shown).
+
 ## Files
 
 - `main.ts` — the program: snapshot in, board + dashboard + dossier out.
