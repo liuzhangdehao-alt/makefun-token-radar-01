@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Launch Radar — pre-token protocols ranked by implied value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="mark">◉</div>
+    <div>
+      <h1>Token Launch Radar</h1>
+      <p class="sub">Every protocol DefiLlama tracks, ranked by what its token would be worth — before it exists.</p>
+    </div>
+  </div>
+  <div class="stats" id="stats"></div>
+</header>
+
+<section class="method" id="method">
+  <h2>How the value is worked out</h2>
+  <p class="formula">implied value = TVL × category multiple × growth × maturity × chains</p>
+  <p>The <b>category multiple</b> is not a guess: it is the median mcap/TVL of the snapshot's own token-bearing protocols in the same category (at least 3 comparables, else the whole snapshot's median <span id="gmult">–</span>, clamped to 0.02–1.00). <b>Growth</b> is the 7-day TVL change, clamped to −60%…+120%, at half weight. <b>Maturity</b> is 0.6 + up to 0.4 for running up to 3 years with no token — a protocol that built big TVL and still has no token has more pent-up launch value. <b>Chains</b> adds 1.5% per chain, up to 8. No protocol name is ever special-cased: the same function scores every row.</p>
+  <p class="note">“Records no token” means DefiLlama records no token for it — never a claim that it has none. Wrapped, staked and bridged products of tokens that already trade (WBTC, staked ETH, bridges) are left out entirely: they are not launches waiting to happen. An implied value is this radar's own claim, not a prediction that a token will launch, or when.</p>
+  <div class="mults" id="mults"></div>
+</section>
+
+<nav class="tabs" id="tabs">
+  <button data-view="board" class="on">Board</button>
+  <button data-view="live">Already trading — live tokens</button>
+  <button data-view="detail" id="detailTab" disabled>Protocol detail</button>
+</nav>
+
+<section class="controls" id="controls">
+  <input id="q" type="search" placeholder="Search name or slug…" aria-label="Search">
+  <select id="cat" aria-label="Category"><option value="">All categories</option></select>
+  <select id="chain" aria-label="Chain"><option value="">All chains</option></select>
+  <select id="tvl" aria-label="Minimum TVL">
+    <option value="0">Any TVL</option>
+    <option value="50000000">TVL ≥ $50M (watchlist floor)</option>
+    <option value="100000000">TVL ≥ $100M</option>
+    <option value="500000000">TVL ≥ $500M</option>
+  </select>
+  <label class="check"><input type="checkbox" id="wl"> Watchlist only</label>
+  <label class="sort">Sort
+    <select id="sort">
+      <option value="rank">Rank</option>
+      <option value="implied">Implied value</option>
+      <option value="tvl">TVL</option>
+      <option value="growth">7-day growth</option>
+      <option value="age">Age</option>
+    </select>
+  </label>
+  <span class="count" id="count"></span>
+</section>
+
+<main>
+  <section id="boardView">
+    <table id="board">
+      <thead><tr>
+        <th data-k="rank">#</th><th data-k="name">Protocol</th><th data-k="cat">Category</th>
+        <th>Chains</th><th data-k="tvl">TVL</th><th data-k="growth">7d</th>
+        <th data-k="age">Age</th><th data-k="implied">Implied value</th><th></th>
+      </tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p class="foot" id="boardFoot"></p>
+  </section>
+
+  <section id="detailView" hidden>
+    <button class="back" id="backBtn">← Back to the board</button>
+    <div id="detail"></div>
+  </section>
+
+  <section id="liveView" hidden>
+    <p class="liveIntro">These protocols already have a token that trades, so the board shows the market's own value — never a model's. They are here only as the comparables the multiples come from, and to keep the two groups apart.</p>
+    <table id="liveTable">
+      <thead><tr><th>Protocol</th><th>Category</th><th>Chains</th><th>TVL</th><th>Market cap</th><th>mcap / TVL</th><th>7d</th></tr></thead>
+      <tbody id="liveRows"></tbody>
+    </table>
+  </section>
+</main>
+
+<footer>
+  <p>Snapshot: DefiLlama protocols, fetched <span id="asof"></span>. Model radar-2. Implied values are this radar's claim, not investment advice. Data is sealed: nothing on this page fetches the network.</p>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
